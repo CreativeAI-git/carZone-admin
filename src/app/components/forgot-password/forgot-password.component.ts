@@ -42,20 +42,19 @@ export class ForgotPasswordComponent {
         .post('forgot-password', formURlData.toString())
         .subscribe({
           next: (resp: any) => {
+            this.loading = false
             if (resp.success == true) {
-              this.loading = false
               this.toastr.success(resp.message)
               this.resetForm.reset()
-              this.route.navigateByUrl('')
+              this.route.navigateByUrl('/')
             } else {
-              this.loading = false
               this.toastr.warning(resp.message)
             }
             console.log(resp)
           },
           error: (error: any) => {
             this.loading = false
-            if (error.error.message) {
+            if (error?.error?.message) {
               this.toastr.error(error.error.message);
             } else {
               this.toastr.error('Something went wrong!');
